@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小狗日程本</string>
+    <string name="notif_channel_events_name">日程提醒</string>
+    <string name="notif_channel_events_desc">即将开始的日程与课表提醒</string>
+    <string name="notif_channel_anniv_name">纪念日提醒</string>
+    <string name="notif_channel_anniv_desc">纪念日当天与提前提醒</string>
+    <string name="notif_channel_cycle_name">周期温柔提醒</string>
+    <string name="notif_channel_cycle_desc">周期预测与关照提醒</string>
+    <string name="notif_channel_partner_name">伴侣互动消息</string>
+    <string name="notif_channel_partner_desc">来自对方的新留言、日程变动与协同消息</string>
+    <string name="notif_channel_digest_name">每日小简报</string>
+    <string name="notif_channel_digest_desc">每日早安日程汇总通知</string>
+</resources>

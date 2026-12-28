@@ -1,0 +1,31 @@
+name = "couple-schedule-sync"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[observability]
+enabled = true
+
+# Durable Object binding for per-space strictly ordered seq allocation & hibernatable WebSockets
+[[durable_objects.bindings]]
+name = "SPACE_ROOM"
+class_name = "SpaceRoom"
+
+# SQLite-backed Durable Objects (supported on Cloudflare Workers Free plan)
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SpaceRoom"]
+
+# D1 Database binding
+# 部署前请执行: npx wrangler d1 create couple-schedule-sync-db
+# 然后将返回的 database_id 填入下方占位符
+[[d1_databases]]
+binding = "DB"
+database_name = "couple-schedule-sync-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# R2 Bucket binding for encrypted media blobs
+# 部署前请执行: npx wrangler r2 bucket create couple-schedule-sync-media
+# 如修改了 bucket 名称，请同步修改下方 bucket_name
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "couple-schedule-sync-media"

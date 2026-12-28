@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Line Puppies Light Palette -->
+    <color name="bg_cream">#FAF6F0</color>
+    <color name="surface_cream">#FFFFFF</color>
+    <color name="surface_cream_alt">#F4ECE1</color>
+    <color name="ink_light">#3A302A</color>
+    <color name="ink_muted_light">#8A7B70</color>
+    <color name="pink_primary">#E9809E</color>
+    <color name="pink_primary_dark">#D46586</color>
+    <color name="pink_soft">#FBE4EB</color>
+    <color name="gold_accent">#E6B36A</color>
+    <color name="border_light">#EADFD2</color>
+
+    <!-- Line Puppies Dark Palette -->
+    <color name="bg_dark">#15181E</color>
+    <color name="surface_dark">#1E222B</color>
+    <color name="surface_dark_alt">#262B36</color>
+    <color name="ink_dark">#F0ECE6</color>
+    <color name="ink_muted_dark">#9EA3AE</color>
+    <color name="pink_dark_accent">#F098B2</color>
+    <color name="border_dark">#2E3440</color>
+
+    <!-- Shared -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
