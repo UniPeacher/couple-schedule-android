@@ -165,7 +165,7 @@ class MainActivity : AppCompatActivity() {
         if (action.isNotBlank()) {
             webView.postDelayed({
                 val quoted = gson.toJson(action)
-                webView.evaluateJavascript("window.__handleNativeAction && window.__handleNativeAction($quoted);", null)
+                webView.evaluateJavascript("window.handleTargetAction && window.handleTargetAction($quoted);", null)
             }, 600)
         }
     }
@@ -436,12 +436,61 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun saveImageToGallery(url: String) {
-            runOnUiThread { toast("已保存到本地手账相册：$url") }
+            saveLocalMediaToGallery(url, isVideo = false)
         }
 
         @JavascriptInterface
         fun saveMediaToGallery(url: String) {
-            runOnUiThread { toast("已保存到本地手账相册：$url") }
+            val lower = url.lowercase()
+            val isVid = lower.endsWith(".mp4") || lower.endsWith(".mov") || lower.endsWith(".webm")
+            saveLocalMediaToGallery(url, isVideo = isVid)
+        }
+
+        private fun saveLocalMediaToGallery(rawUrl: String, isVideo: Boolean) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    val fileName = Uri.parse(rawUrl).lastPathSegment?.trim().orEmpty()
+                    val clean = fileName.removePrefix("tb_").removePrefix("vw_")
+                    val srcFile = app.mediaManager.resolveFile(clean)
+                        ?: app.mediaManager.resolveFile(fileName)
+                    if (srcFile == null || !srcFile.isFile) {
+                        withContext(Dispatchers.Main) { toast("找不到本地媒体文件") }
+                        return@launch
+                    }
+                    val mime = app.mediaManager.guessMimeType(srcFile.name)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        val values = android.content.ContentValues().apply {
+                            put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, srcFile.name)
+                            put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime)
+                            val rel = if (isVideo) "${android.os.Environment.DIRECTORY_MOVIES}/CoupleSchedule"
+                            else "${android.os.Environment.DIRECTORY_PICTURES}/CoupleSchedule"
+                            put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, rel)
+                            put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1)
+                        }
+                        val collection = if (isVideo) android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                        else android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+                        val targetUri = contentResolver.insert(collection, values)
+                        if (targetUri == null) {
+                            withContext(Dispatchers.Main) { toast("保存失败，无法创建相册条目") }
+                            return@launch
+                        }
+                        contentResolver.openOutputStream(targetUri)?.use { out ->
+                            srcFile.inputStream().use { inp -> inp.copyTo(out) }
+                        }
+                        values.clear()
+                        values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0)
+                        contentResolver.update(targetUri, values, null, null)
+                    } else {
+                        val dir = if (isVideo) getExternalFilesDir(android.os.Environment.DIRECTORY_MOVIES)
+                        else getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES)
+                        val outFile = java.io.File(dir, srcFile.name)
+                        srcFile.copyTo(outFile, overwrite = true)
+                    }
+                    withContext(Dispatchers.Main) { toast(if (isVideo) "视频已保存到相册 🎬" else "照片已保存到相册 📷") }
+                } catch (e: Exception) {
+                    withContext(Dispatchers.Main) { toast("保存失败：${e.message}") }
+                }
+            }
         }
     }
 
