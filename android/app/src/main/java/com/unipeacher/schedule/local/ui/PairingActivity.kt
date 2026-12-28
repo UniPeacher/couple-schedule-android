@@ -190,7 +190,7 @@ class PairingActivity : AppCompatActivity() {
             setOnClickListener { importZipLauncher.launch(arrayOf("application/zip", "application/octet-stream")) }
         }, lp(12))
 
-        root.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonTextStyle).apply {
+        root.addView(MaterialButton(this, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
             text = "断开同步并切回纯离线模式"
             setOnClickListener {
                 app.syncEngine.stop()

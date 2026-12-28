@@ -1,7 +1,7 @@
 package com.unipeacher.schedule.local.domain
 
 import kotlin.math.abs
-import kotlin.math.rint
+import java.lang.Math.rint
 import kotlin.math.sqrt
 
 /**

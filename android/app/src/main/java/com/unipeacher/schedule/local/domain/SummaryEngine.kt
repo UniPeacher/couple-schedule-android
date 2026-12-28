@@ -5,7 +5,7 @@ import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.charset.StandardCharsets
-import kotlin.math.rint
+import java.lang.Math.rint
 
 /**
  * Pure Kotlin port of monthly summary facts, stats, fallback capsule, prompts,
